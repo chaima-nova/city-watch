@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import {
-  ArrowRight, Binoculars, Building2, Car, Database, Droplets, Eye, Factory,
+  ArrowRight, Binoculars, Bot, MessagesSquare, SlidersHorizontal, Map as MapIcon, Building2, Car, Database, Droplets, Eye, Factory,
   FileCheck2, GitBranch, LandPlot, Layers3, Leaf, Network, Orbit,
   RadioTower, Satellite, Sparkles, TriangleAlert, Waves, Zap,
 } from "lucide-react";
@@ -19,7 +19,7 @@ import techToTheRescueLogo from "@/assets/tech-to-the-rescue-logo.png.asset.json
 import hackForEarthLogo from "@/assets/hack-for-earth-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("City Intelligence & Discovery", "An experimental city intelligence system for understanding urban change through evidence, memory, and human validation."),
+  head: () => seo("The Intelligence Layer for the 21st Century City", "EcoGuardian AI helps cities unify fragmented data, discover cross-system change, and act on evidence."),
   component: Overview,
 });
 
@@ -50,6 +50,17 @@ const ARCHITECTURE_LAYERS = [
   { title: "City Data", detail: "Multi-source, multi-domain", icon: Database },
 ] as const;
 
+const PROBLEM = [
+  { label: "The problem", title: "Signals lost between silos", tone: "text-muted-foreground", items: ["Fragmented data across siloed departments — mobility, infrastructure, environment.", "Reactive crisis management.", "Unmeasured policy outcomes."] },
+  { label: "The EcoGuardian mission", title: "One shared understanding of the city", tone: "text-eco", items: ["A unified spatial-temporal City Memory.", "Cross-system anomaly detection.", "Evidence-backed intervention simulation."] },
+] as const;
+
+const VALUE = [
+  { title: "City Memory & Discovery Engine", icons: [Network, Orbit], body: "We unify fragmented urban data into a shared temporal and spatial \"City Memory.\" Our ML-powered discovery engine learns historical patterns and automatically flags unusual cross-system changes before they escalate." },
+  { title: "Before & After Intervention Simulator", icons: [SlidersHorizontal, MapIcon], body: "Test proposed solutions before they are implemented. Stakeholders can compare current conditions against projected outcomes, reviewing cross-system effects." },
+  { title: "Dual Municipal AI Co-Pilots", icons: [Bot, MessagesSquare], body: "Includes the City Intelligence Assistant (to explore evidence and debate options) and the City Follow-up Assistant (to track implementation and audit post-intervention results)." },
+] as const;
+
 const SUPPORTERS = [
   { name: "Global Covenant of Mayors for Climate & Energy", src: gcombLogo.url, width: 250 },
   { name: "Tech To The Rescue", src: techToTheRescueLogo.url, width: 210 },
@@ -69,17 +80,16 @@ function Overview() {
             <span className="label-mono rounded border border-signal-blue/25 bg-background/55 px-2.5 py-1 text-signal-blue backdrop-blur">Multi-source urban data</span>
           </div>
           <h1 className="mt-7 max-w-3xl font-display text-4xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
-            Understand what <span className="text-gradient">your city is becoming.</span>
+            The Intelligence Layer for the <span className="text-gradient">21st Century City.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg">Watch the city. Discover what is changing. Surface emerging patterns and signals before they become obvious.</p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">EcoGuardian AI is an experimental city intelligence system that builds a historical City Memory from heterogeneous urban data and explores changes, relationships, and emerging patterns across urban systems.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <PrimaryButton to="/watch">Enter City Watch <ArrowRight className="h-4 w-4" /></PrimaryButton>
-            <GhostButton to="/contact">Book a Demo</GhostButton>
+            <GhostButton to="/platform">Explore the Vision</GhostButton>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-muted-foreground">
-            <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-eco" />Data not connected</span>
-            <span className="h-3 w-px bg-border" /><span>Research prototype</span>
+            <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-eco" />Prototype · Pilot ready</span>
           </div>
         </div>
         <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
@@ -87,6 +97,31 @@ function Overview() {
           <MapPin label="Infrastructure" icon={Building2} className="left-[74%] top-[22%]" />
           <MapPin label="Land Use" icon={LandPlot} className="left-[70%] top-[52%]" />
           <MapPin label="Environment" icon={Leaf} className="left-[84%] top-[39%]" />
+        </div>
+      </section>
+
+      <section aria-labelledby="problem-title" className="py-8">
+        <h2 id="problem-title" className="text-center font-display text-3xl font-semibold sm:text-4xl">Why Cities Miss Critical Signals.</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {PROBLEM.map(({ label, title, items, tone }) => <div key={label} className="rounded-xl bg-card/50 p-7 backdrop-blur-md sm:p-9"><div className={`label-mono ${tone}`}>{label}</div><h3 className="mt-3 font-display text-xl font-semibold">{title}</h3><ul className="mt-5 space-y-3">{items.map((item) => <li key={item} className="flex gap-3 text-sm leading-relaxed text-foreground/90"><span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${tone === "text-eco" ? "bg-eco" : "bg-muted-foreground"}`} />{item}</li>)}</ul></div>)}
+        </div>
+      </section>
+
+      <section className="grid gap-5 py-5 lg:grid-cols-[0.62fr_1.38fr] lg:items-center">
+        <div>
+          <h2 className="font-display text-2xl font-semibold">The city is a system.</h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">Urban signals rarely exist in isolation. EcoGuardian brings heterogeneous observations into a shared temporal context.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
+          {DOMAINS.map(({ label, icon: Icon }) => <div key={label} className="glass group flex min-h-24 flex-col items-center justify-center rounded-lg p-3 text-center transition duration-300 hover:-translate-y-1 hover:border-signal-blue/45 hover:bg-accent"><Icon className="h-5 w-5 text-signal-blue transition group-hover:text-eco" /><span className="mt-3 text-[11px] leading-tight text-muted-foreground group-hover:text-foreground">{label}</span></div>)}
+        </div>
+      </section>
+
+      <section aria-labelledby="value-title" className="py-6">
+        <div className="label-mono text-center text-signal-blue">Core value proposition</div>
+        <h2 id="value-title" className="mt-3 text-center font-display text-3xl font-semibold sm:text-4xl">From Discovery to Evidence-Based Action.</h2>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {VALUE.map(({ title, body, icons }) => <article key={title} className="glass group rounded-xl p-7 transition duration-300 hover:-translate-y-1 hover:border-signal-blue/45"><div className="flex gap-2">{icons.map((Icon, i) => <span key={i} className="flex h-11 w-11 items-center justify-center rounded-lg border border-signal-blue/30 bg-background/50"><Icon className={`h-5 w-5 ${i === 0 ? "text-eco" : "text-signal-blue"}`} /></span>)}</div><h3 className="mt-6 font-display text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p></article>)}
         </div>
       </section>
 
@@ -104,16 +139,6 @@ function Overview() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="grid gap-5 py-5 lg:grid-cols-[0.62fr_1.38fr] lg:items-center">
-        <div>
-          <h2 className="font-display text-2xl font-semibold">The city is a system.</h2>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">Urban signals rarely exist in isolation. EcoGuardian brings heterogeneous observations into a shared temporal context.</p>
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
-          {DOMAINS.map(({ label, icon: Icon }) => <div key={label} className="glass group flex min-h-24 flex-col items-center justify-center rounded-lg p-3 text-center transition duration-300 hover:-translate-y-1 hover:border-signal-blue/45 hover:bg-accent"><Icon className="h-5 w-5 text-signal-blue transition group-hover:text-eco" /><span className="mt-3 text-[11px] leading-tight text-muted-foreground group-hover:text-foreground">{label}</span></div>)}
         </div>
       </section>
 
@@ -163,11 +188,22 @@ function Overview() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden rounded-xl border border-border px-6 py-9 sm:px-10">
+      <section aria-labelledby="vision-title" className="relative overflow-hidden rounded-xl py-14 text-center">
+        <div className="absolute inset-0 grid-bg opacity-20" />
+        <div className="relative z-10 mx-auto max-w-3xl px-6">
+          <div className="label-mono text-eco">The vision</div>
+          <h2 id="vision-title" className="mt-4 font-display text-3xl font-semibold sm:text-5xl">Our Vision: <span className="text-gradient">The Global Intelligence Network.</span></h2>
+          <p className="mt-6 text-base leading-relaxed text-foreground/90 sm:text-lg">EcoGuardian AI is not just another dashboard. It is the intelligence layer that helps every city understand itself—and act on what it discovers.</p>
+          <p className="mt-6 font-display text-lg text-signal-blue">One city. Its own data. Continuous discovery.</p>
+          <p className="mt-3 text-sm text-muted-foreground">We are building this future, pilot by pilot.</p>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden rounded-2xl border border-eco/20 px-6 py-12 sm:px-12">
         <img src={cityBanner} alt="City skyline at blue hour" loading="lazy" width={1600} height={544} className="absolute inset-0 h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/65 to-background/25" />
         <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div><div className="label-mono text-eco">Let&apos;s work together</div><h2 className="mt-2 font-display text-3xl font-semibold">Book a Demo</h2><p className="mt-2 text-sm text-muted-foreground">See how EcoGuardian can support your city, organization, or research goals.</p></div>
+          <div><div className="label-mono text-eco">Let&apos;s work together</div><h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Bring City Intelligence to your municipality.</h2><p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">A guided walkthrough with your team — your city's systems, your data, and where discovery could start.</p></div>
           <PrimaryButton to="/contact">Book a Demo <ArrowRight className="h-4 w-4" /></PrimaryButton>
         </div>
       </section>
@@ -175,8 +211,9 @@ function Overview() {
       <footer className="flex flex-col gap-5 border-t border-border px-1 pt-7 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <Link to="/" className="flex items-center gap-3 text-foreground"><img src={ecoGuardianLogo} alt="EcoGuardian AI logo" width={519} height={741} className="h-10 w-7 shrink-0 object-contain" /><span><strong className="font-medium">EcoGuardian AI</strong><span className="ml-2 text-muted-foreground">City Intelligence & Discovery</span></span></Link>
         <div className="flex flex-wrap gap-x-4 gap-y-2"><Link to="/watch">City Watch</Link><Link to="/memory">City Memory</Link><Link to="/discoveries">Discoveries</Link><Link to="/evidence">Evidence</Link><Link to="/contact">Contact</Link></div>
-        <span className="label-mono">Research prototype</span>
+        <span className="label-mono text-eco">Prototype · Pilot ready</span>
       </footer>
+      <p className="px-1 text-left text-[10px] leading-relaxed text-subtle">Research prototype. Conceptual visuals are illustrative and do not represent live city data.</p>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { Route as DataRouteImport } from './routes/data'
 import { Route as DiscoveriesRouteImport } from './routes/discoveries'
 import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as MemoryRouteImport } from './routes/memory'
+import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as WarningsRouteImport } from './routes/warnings'
 import { Route as WatchRouteImport } from './routes/watch'
 
@@ -48,6 +49,11 @@ const MemoryRoute = MemoryRouteImport.update({
   path: '/memory',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformRoute = PlatformRouteImport.update({
+  id: '/platform',
+  path: '/platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WarningsRoute = WarningsRouteImport.update({
   id: '/warnings',
   path: '/warnings',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/discoveries': typeof DiscoveriesRoute
   '/evidence': typeof EvidenceRoute
   '/memory': typeof MemoryRoute
+  '/platform': typeof PlatformRoute
   '/warnings': typeof WarningsRoute
   '/watch': typeof WatchRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/discoveries': typeof DiscoveriesRoute
   '/evidence': typeof EvidenceRoute
   '/memory': typeof MemoryRoute
+  '/platform': typeof PlatformRoute
   '/warnings': typeof WarningsRoute
   '/watch': typeof WatchRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/discoveries': typeof DiscoveriesRoute
   '/evidence': typeof EvidenceRoute
   '/memory': typeof MemoryRoute
+  '/platform': typeof PlatformRoute
   '/warnings': typeof WarningsRoute
   '/watch': typeof WatchRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/discoveries'
     | '/evidence'
     | '/memory'
+    | '/platform'
     | '/warnings'
     | '/watch'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/discoveries'
     | '/evidence'
     | '/memory'
+    | '/platform'
     | '/warnings'
     | '/watch'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/discoveries'
     | '/evidence'
     | '/memory'
+    | '/platform'
     | '/warnings'
     | '/watch'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   DiscoveriesRoute: typeof DiscoveriesRoute
   EvidenceRoute: typeof EvidenceRoute
   MemoryRoute: typeof MemoryRoute
+  PlatformRoute: typeof PlatformRoute
   WarningsRoute: typeof WarningsRoute
   WatchRoute: typeof WatchRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MemoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/platform': {
+      id: '/platform'
+      path: '/platform'
+      fullPath: '/platform'
+      preLoaderRoute: typeof PlatformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/warnings': {
       id: '/warnings'
       path: '/warnings'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiscoveriesRoute: DiscoveriesRoute,
   EvidenceRoute: EvidenceRoute,
   MemoryRoute: MemoryRoute,
+  PlatformRoute: PlatformRoute,
   WarningsRoute: WarningsRoute,
   WatchRoute: WatchRoute,
 }
