@@ -86,7 +86,7 @@ function Discoveries() {
 
           <Card title="Evidence breakdown">
             <ul className="grid gap-3 md:grid-cols-3">
-              {c.evidence.map((e) => <li key={e.label} className="flex items-center justify-between gap-2 rounded-md border border-border bg-background/40 px-3 py-2.5 text-sm"><span className="min-w-0">{e.label}</span><span className={cn("label-mono shrink-0 rounded-full border px-2 py-0.5", TONE[e.tone])}>{e.status}</span></li>)}
+              {c.evidence.map((e) => <li key={e.label} className="flex flex-col items-start gap-2 rounded-md border border-border bg-background/40 px-3 py-2.5 text-sm"><span className="min-w-0">{e.label}</span><span className={cn("label-mono shrink-0 rounded-full border px-2 py-0.5", TONE[e.tone])}>{e.status}</span></li>)}
             </ul>
           </Card>
         </div>
