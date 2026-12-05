@@ -16,3 +16,4 @@
 - [x] Verify the sidebar, carousel, logo hover treatment, reduced motion, and responsive layout.
 - [x] Verify Contact page alignment so headings never overlap the sidebar (existing in-flow sidebar already reserves its width).
 - [x] Connect real demo-request email delivery to the supplied recipient and show confirmation only after Resend acceptance; verified through the Contact form with an explicitly labeled test.
+- [x] Rebuild City Memory as an interactive, clearly labeled 2018–2026 sample workspace matching the supplied split-screen reference, then verify its interactions and responsive layout.
