@@ -36,6 +36,8 @@
   --color-eco-deep: var(--eco-deep);
   --color-signal-blue: var(--signal-blue);
   --color-hypothesis: var(--hypothesis);
+  --color-epistemic-pink: var(--epistemic-pink);
+  --color-validated: var(--validated);
   --color-subtle: var(--subtle);
   --color-warn: var(--warn);
   --color-panel: var(--panel);
