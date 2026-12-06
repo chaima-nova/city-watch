@@ -18,3 +18,4 @@
 - [x] Connect real demo-request email delivery to the supplied recipient and show confirmation only after Resend acceptance; verified through the Contact form with an explicitly labeled test.
 - [x] Rebuild City Memory as an interactive, clearly labeled 2018–2026 sample workspace matching the supplied split-screen reference, then verify its interactions and responsive layout.
 - [x] Build the populated EW-01 Evidence Explorer with working epistemic filters, row inspection, sample verification, and verified PDF/CSV downloads.
+- [ ] Match the Early Warning reference with three cross-domain sample scenarios, interactive map layers and trends, metric tiles, evidence and human-validation drawers; verify desktop and mobile.
