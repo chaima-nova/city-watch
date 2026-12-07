@@ -49,8 +49,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             {NAV.map(({ to, label, icon: Icon }) => {
               const active = to === "/" ? path === "/" : path.startsWith(to);
               return (
-                  <Link key={to} to={to} resetScroll className={cn("group relative flex items-center gap-3 rounded-md border-l-[3px] px-3 py-2.5 text-sm transition duration-300", active ? (to === "/memory" || to === "/evidence" ? "border-eco bg-eco/10 text-eco" : "border-signal-blue bg-sidebar-active text-signal-blue") : "border-transparent text-sidebar-text hover:bg-[rgb(255_255_255/8%)] hover:text-foreground")}>
-                   <Icon className={cn("h-4 w-4", active && (to === "/memory" || to === "/evidence" ? "text-eco" : "text-signal-blue"))} />
+                  <Link key={to} to={to} resetScroll className={cn("group relative flex items-center gap-3 rounded-md border-l-[3px] px-3 py-2.5 text-sm transition duration-300", active ? (to === "/memory" || to === "/evidence" || to === "/warnings" ? "border-eco bg-eco/10 text-eco" : "border-signal-blue bg-sidebar-active text-signal-blue") : "border-transparent text-sidebar-text hover:bg-[rgb(255_255_255/8%)] hover:text-foreground")}>
+                   <Icon className={cn("h-4 w-4", active && (to === "/memory" || to === "/evidence" || to === "/warnings" ? "text-eco" : "text-signal-blue"))} />
                   {label}
                 </Link>
               );

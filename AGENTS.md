@@ -16,4 +16,4 @@
 - Use Framer Motion for coordinated 3D architecture interactions and honor reduced-motion settings — keeps complex spatial motion accessible and consistent.
 - Render supporter marks from project-managed assets in an accessible, reduced-motion-aware ticker — keeps partner branding consistent and lightweight.
 - Use the same transparent logo asset in header and footer, with a resized, padded public favicon derived from it — keeps brand artwork consistent without shipping a large browser icon.
-- City Watch and Discoveries preview fictional samples from `src/lib/data/sample-*.ts`, always badged as sample/illustrative — an explicit, labeled exception to the empty-state rule requested by the user.
+- City Watch, City Memory, Discoveries, Evidence and Early Warnings preview fictional samples from `src/lib/data/sample-*.ts`, always badged as sample/illustrative — an explicit, labeled exception to the empty-state rule requested by the user.

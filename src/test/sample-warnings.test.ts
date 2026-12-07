@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { getWarningScenario, SAMPLE_WARNING_SCENARIOS, WARNING_DOMAINS, WARNING_METRICS } from "./sample-warnings";
+import { getWarningScenario, SAMPLE_WARNING_SCENARIOS, WARNING_DOMAINS, WARNING_METRICS } from "@/lib/data/sample-warnings";
 
 describe("requested warning preview rules", () => {
   test("three cross-domain scenarios have the requested areas", () => {
